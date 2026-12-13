@@ -19,4 +19,5 @@ go run . 1a
 - Starting with UpperCase = public, lowerCase = private
 
 ### Error handling
-- methods return a second `error` argument
+- methods return a second `error` argument, so errors can be tested and handled centrally.
+- "%w" wraps the original error with fmt.Errorf

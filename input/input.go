@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"strconv"
+	"strings"
 )
 
 func Read(puzzle string, filename string) (string, error) {
@@ -14,12 +15,10 @@ func Read(puzzle string, filename string) (string, error) {
 		return "", fmt.Errorf("unreadable input file: %w", err)
 	}
 
-	return string(content), nil
+	return strings.TrimSpace(string(content)), nil
 }
 
-/**
- * Build the dir string from the puzzle number "1a" -> "day01a"
- */
+// Build the dir string from the puzzle number "1a" -> "day01a"
 func getDir(puzzle string) string {
 	length := len(puzzle)
 	nr, err := strconv.Atoi(puzzle[:(length - 1)])
